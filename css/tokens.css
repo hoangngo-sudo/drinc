@@ -1,4 +1,3 @@
-/* Allo Round59 for upright text, with separate oblique faces (SIL OFL). */
 @font-face {
   font-family: "Allo";
    src: url("../assets/fonts/AlloVariable-300to700-Round59.woff2") format("woff2");
@@ -58,12 +57,23 @@
 
 :root {
    font-optical-sizing: auto;
+  color-scheme: light;
+
   /* Colors */
+  /* --ink is the text colour and flips with the theme. --ink-fixed is the same
+     ink for surfaces and labels that stay dark in both themes: the verse
+     banner, the footer, the label on the light Connect pill. */
   --ink: #16130f;
+  --ink-fixed: #16130f;
+  --on-image: #ffffff;
   --ink-muted: #6a655d;
   --paper: #ffffff;
   --page: #f6f5f2;
+  --band: #e7e3dc;
   --panel: #ffffff;
+  --panel-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --program-img-blend: multiply;
+  --program-img-filter: none;
   --field: rgba(22, 19, 15, 0.05);
   --field-hover: rgba(22, 19, 15, 0.08);
   --brand: #d1481f;
@@ -84,6 +94,12 @@
   --outline-img-dark: oklch(1 0 0 / 0.1);
   --cta-ring-dark: rgba(255, 255, 255, 0.28);
   --cta-ring-light: rgba(0, 0, 0, 0.12);
+  /* Round icon buttons (gallery arrows): a dark disc in light, inverted in dark. */
+  --disabled-bg: #6a655d;
+  --disabled-fg: #ffffff;
+  --icon-btn-bg: rgba(22, 19, 15, 0.6);
+  --icon-btn-bg-hover: rgba(22, 19, 15, 0.85);
+  --icon-btn-fg: #ffffff;
   --focus: var(--brand-deep);
 
   /* Three separate colours for the guest words: one the system's own ember,
@@ -103,8 +119,7 @@
      never depends on the web font having arrived. */
   --font-display: "Allo", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   --font-ui: "Allo", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-  /* Guest faces for the mission words: pixel, serif italic and hand. Each is
-     a one-word guest, not more site families. */
+  /* Guest faces for the mission words: pixel, serif italic and hand. */
   --font-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --font-hand: "Covered By Your Grace", "Bradley Hand", "Segoe Print", cursive;
   --font-pixel: "Geist Pixel", "Courier New", monospace;
@@ -154,4 +169,55 @@
   --leading-normal: 1.5;    /* form body, buttons */
   --leading-body: 1.6;      /* base body */
   --leading-relaxed: 1.625; /* landing body & lead copy */
+}
+
+/* Dark theme. Set on <html data-theme="dark"> by the inline script in each
+   page's <head>, before first paint. Neutrals mirror; accents are re-picked on
+   the same hue so they clear about 6:1 on ink instead of turning pastel. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ink: #ffffff;
+  --ink-muted: rgba(255, 255, 255, 0.7);
+  --paper: #16130f;
+  --page: #16130f;
+  --band: #16130f;
+  /* Raised card on the ink page: ink's hue, about 0.07 L above it. */
+  --panel: oklch(0.255 0.012 75);
+  --panel-shadow: 0 1px 2px rgb(0 0 0 / 0.24), 0 4px 12px -4px rgb(0 0 0 / 0.32);
+  --field: rgba(255, 255, 255, 0.08);
+  --field-hover: rgba(255, 255, 255, 0.12);
+  --brand-soft: oklch(0.259 0.04 36.3);
+  /* A solid tint: the brand at low opacity loses its chroma on ink. */
+  --brand-soft-subtle: oklch(0.259 0.04 36.3);
+  --control-border: rgba(255, 255, 255, 0.4);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --hairline: rgba(255, 255, 255, 0.12);
+  --outline-img: oklch(1 0 0 / 0.1);
+  --focus: #e8704a;
+  --disabled-bg: rgba(255, 255, 255, 0.12);
+  --disabled-fg: rgba(255, 255, 255, 0.55);
+  --icon-btn-bg: rgba(255, 255, 255, 0.9);
+  --icon-btn-bg-hover: #ffffff;
+  --icon-btn-fg: #16130f;
+
+  /* Mission words, lifted to about 6:1 on ink, hue unchanged. */
+  --fancy-pixel: oklch(0.663 0.141 252.8);
+  --fancy-jesus: oklch(0.682 0.18 36.3);
+  --fancy-love: oklch(0.681 0.144 1.4);
+
+  /* Multiply turns photos black on a dark band; dim them instead so the
+     white title still reads. */
+  --program-img-blend: normal;
+  --program-img-filter: brightness(0.6);
+}
+
+/* While the theme flips, every colour would otherwise run its own transition
+   and the page would change in patches. The toggle sets this for one frame.
+   The toggle's own icons are left out so their cross-fade still plays. */
+:root.is-theme-switching,
+:root.is-theme-switching *:not(.theme-toggle__icon),
+:root.is-theme-switching *::before,
+:root.is-theme-switching *::after {
+  transition: none !important;
 }

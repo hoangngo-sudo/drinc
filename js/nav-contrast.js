@@ -257,5 +257,7 @@
 
   window.addEventListener("scroll", requestMeasure, { passive: true });
   window.addEventListener("resize", requestMeasure);
+  /* The backdrop under the pill changes colour when the theme flips. */
+  document.addEventListener("drinc:themechange", requestMeasure);
   requestMeasure();
 })();

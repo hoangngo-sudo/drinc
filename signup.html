@@ -19,6 +19,21 @@
   <meta name="twitter:title" content="Life of Jesus Bible Study" />
   <meta name="twitter:description" content="Sign up for a Fall 2026 Deeper Roots in Christ Bible study at UIC." />
   <meta name="twitter:image" content="https://hoangngo-sudo.github.io/drinc/assets/img/og.png" />
+  <!-- Theme: set before first paint so the page never flashes the wrong one.
+       A saved choice wins; otherwise follow the system setting. -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("drinc-theme"); } catch (error) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      if (theme === "dark") {
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", "#16130f");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/signup.css" />
 </head>
