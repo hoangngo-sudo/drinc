@@ -25,7 +25,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: var(--text-body);
@@ -166,7 +166,7 @@ main,
 .retreat,
 .gallery,
 .poster {
-  background: var(--band);
+  background: var(--page);
 }
 
 .btn {

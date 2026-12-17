@@ -69,7 +69,6 @@
   --ink-muted: #6a655d;
   --paper: #ffffff;
   --page: #f6f5f2;
-  --band: #e7e3dc;
   --panel: #ffffff;
   --panel-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   --program-img-blend: multiply;
@@ -181,7 +180,6 @@
   --ink-muted: rgba(255, 255, 255, 0.7);
   --paper: #16130f;
   --page: #16130f;
-  --band: #16130f;
   /* Raised card on the ink page: ink's hue, about 0.07 L above it. */
   --panel: oklch(0.255 0.012 75);
   --panel-shadow: 0 1px 2px rgb(0 0 0 / 0.24), 0 4px 12px -4px rgb(0 0 0 / 0.32);
