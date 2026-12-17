@@ -59,47 +59,49 @@
    font-optical-sizing: auto;
   color-scheme: light;
 
-  /* Colors */
-  /* --ink is the text colour and flips with the theme. --ink-fixed is the same
-     ink for surfaces and labels that stay dark in both themes: the verse
-     banner, the footer, the label on the light Connect pill. */
-  --ink: #16130f;
-  --ink-fixed: #16130f;
-  --on-image: #ffffff;
-  --ink-muted: #6a655d;
-  --paper: #ffffff;
-  --page: #f6f5f2;
-  --panel: #ffffff;
-  --panel-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --program-img-blend: multiply;
-  --program-img-filter: none;
-  --field: rgba(22, 19, 15, 0.05);
-  --field-hover: rgba(22, 19, 15, 0.08);
-  --brand: #d1481f;
-  --brand-deep: #b83a16;
-  --brand-hover: var(--brand-deep);
-  --brand-soft: rgba(209, 72, 31, 0.1);
-  --brand-soft-subtle: rgba(209, 72, 31, 0.08);
-  --error: #a52f10;
-  --control-border: #716b63;
-  --border-subtle: #d9d9d9;
-  --hairline: rgba(22, 19, 15, 0.12);
-  --hairline-dark: rgba(255, 255, 255, 0.12);
-  --white-90: rgba(255, 255, 255, 0.9);
-  --white-80: rgba(255, 255, 255, 0.8);
-  --white-70: rgba(255, 255, 255, 0.7);
-  --white-55: rgba(255, 255, 255, 0.55);
-  --outline-img: oklch(0 0 0 / 0.1);
-  --outline-img-dark: oklch(1 0 0 / 0.1);
-  --cta-ring-dark: rgba(255, 255, 255, 0.28);
-  --cta-ring-light: rgba(0, 0, 0, 0.12);
+  /* Colors. Every colour is named for its job, with the --color- prefix the
+     Paper file uses. Dark mode re-points the same names below. */
+
+  /* Backgrounds */
+  --color-page: #f6f5f2;
+  --color-panel: #ffffff;
+  /* Stays dark in both themes: the verse banner and the footer. */
+  --color-surface-dark: #16130f;
+  --color-field: rgba(22, 19, 15, 0.05);
+  --color-field-hover: rgba(22, 19, 15, 0.08);
+
+  /* Text. --color-ink flips with the theme; --color-ink-fixed stays dark in
+     both, for labels on surfaces that stay light (the light Connect pill). */
+  --color-ink: #16130f;
+  --color-ink-muted: #6a655d;
+  --color-ink-fixed: #16130f;
+  --color-on-dark: #ffffff;
+  --color-on-dark-secondary: rgba(255, 255, 255, 0.9);
+  --color-on-dark-muted: rgba(255, 255, 255, 0.7);
+
+  /* Brand */
+  --color-brand: #d1481f;
+  --color-brand-hover: #b83a16;
+  --color-brand-soft: rgba(209, 72, 31, 0.1);
+
+  /* Lines */
+  --color-border: #716b63;
+  --color-border-subtle: #d9d9d9;
+  --color-outline-image: oklch(0 0 0 / 0.1);
+  --color-ring-on-dark: rgba(255, 255, 255, 0.28);
+  --color-ring-on-light: rgba(0, 0, 0, 0.12);
+
+  /* States */
+  --color-focus: var(--color-brand-hover);
+  --color-focus-on-dark: #e8704a;
+  --color-error: #a52f10;
+  --color-disabled: #6a655d;
+  --color-on-disabled: #ffffff;
+
   /* Round icon buttons (gallery arrows): a dark disc in light, inverted in dark. */
-  --disabled-bg: #6a655d;
-  --disabled-fg: #ffffff;
-  --icon-btn-bg: rgba(22, 19, 15, 0.6);
-  --icon-btn-bg-hover: rgba(22, 19, 15, 0.85);
-  --icon-btn-fg: #ffffff;
-  --focus: var(--brand-deep);
+  --color-icon-button: rgba(22, 19, 15, 0.6);
+  --color-icon-button-hover: rgba(22, 19, 15, 0.85);
+  --color-on-icon-button: #ffffff;
 
   /* Three separate colours for the guest words: one the system's own ember,
      the other two are the welcome sticker's blue and pink darkened to body
@@ -107,9 +109,14 @@
      ember oklch(0.59 0.18 36.3) 4.51:1
      pink  oklch(0.55 0.14 1.1)   5.24:1
      blue  oklch(0.47 0.14 252.9) 6.86:1 */
-  --fancy-pixel: #055ba7;
-  --fancy-jesus: var(--brand);
-  --fancy-love: #b2476c;
+  --color-word-bible: #055ba7;
+  --color-word-jesus: var(--color-brand);
+  --color-word-love: #b2476c;
+
+  /* Effects */
+  --panel-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --program-img-blend: multiply;
+  --program-img-filter: none;
 
   /* Families
      Allo is the one family for display and UI text, set by --font-display and
@@ -124,50 +131,45 @@
   --font-pixel: "Geist Pixel", "Courier New", monospace;
 
   /* Weights */
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
 
-  --tracking-wordmark: -0.02em;
   --tracking-tight: -0.025em;
-
-  /* Wordmark: the display type is set in Allo's display drawing.
-     Cap-height proportions: the Ink SVG is exactly 3.9027 x 1.0336 cap heights,
-     so one --wordmark-cap renders at the same weight on every screen. */
-  --wordmark-cap: 40px;
 
   /* Sizes */
   --text-xs: 12px;      /* fine print: sub-labels, legal, metadata */
   --text-label: 13px;   /* control labels: option rows, steps, field labels */
   --text-caption: 14px; /* secondary UI: help, errors, dense rows, nav */
+  --text-action: 15px;  /* buttons and links that act */
   --text-body: 16px;    /* reading text, inputs, controls, legends */
-  --text-small: var(--text-body); /* compact body text: buttons, descriptions, roles */
-  --text-lead: 18px;    /* lead copy: hero standfirst, officer names */
-  --text-action: 15px;
+  --text-lead: 18px;    /* lead copy: hero standfirst, quotes, officer names */
 
   /* Display steps */
-  --text-card: 24px;    /* card/panel titles */
+  --text-card: 24px;    /* card, panel and form titles */
   --text-deck-mobile: 24px;
   --text-deck: clamp(var(--text-deck-mobile), calc(22.514px + 0.360685vw), 28px);
-  --text-quote: 18px;
   --text-h2-mobile: 35px;
   --text-h2: clamp(var(--text-h2-mobile), calc(33.1425px + 0.450857vw), 40px);
   --text-h1-mobile: 40px;
   --text-h1: clamp(var(--text-h1-mobile), calc(32.5699px + 1.803427vw), 60px);
-  --text-form-title: 25px;
-
-  /* Shape */
-  --radius-small: 8px;
-  --radius-panel: 18px;
-  --radius-img: 16px;
-  --radius-pill: 999px;
 
   /* Line heights */
   --leading-tight: 1.1;     /* headings */
   --leading-snug: 1.4;      /* labels, help, steps */
   --leading-normal: 1.5;    /* form body, buttons */
-  --leading-body: 1.6;      /* base body */
-  --leading-relaxed: 1.625; /* landing body & lead copy */
+  --leading-body: 1.6;      /* reading text and lead copy */
+
+  /* Shape */
+  --radius-small: 8px;
+  --radius-image: 16px;
+  --radius-panel: 18px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --duration-fast: 150ms;   /* hover, press and colour changes */
+  --duration-slow: 300ms;   /* panels and larger moves */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* Dark theme. Set on <html data-theme="dark"> by the inline script in each
@@ -176,34 +178,36 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --ink: #ffffff;
-  --ink-muted: rgba(255, 255, 255, 0.7);
-  --paper: #16130f;
-  --page: #16130f;
+  --color-page: #16130f;
   /* Raised card on the ink page: ink's hue, about 0.07 L above it. */
-  --panel: oklch(0.255 0.012 75);
-  --panel-shadow: 0 1px 2px rgb(0 0 0 / 0.24), 0 4px 12px -4px rgb(0 0 0 / 0.32);
-  --field: rgba(255, 255, 255, 0.08);
-  --field-hover: rgba(255, 255, 255, 0.12);
-  --brand-soft: oklch(0.259 0.04 36.3);
+  --color-panel: oklch(0.255 0.012 75);
+  --color-field: rgba(255, 255, 255, 0.08);
+  --color-field-hover: rgba(255, 255, 255, 0.12);
+
+  --color-ink: #ffffff;
+  --color-ink-muted: rgba(255, 255, 255, 0.7);
+
   /* A solid tint: the brand at low opacity loses its chroma on ink. */
-  --brand-soft-subtle: oklch(0.259 0.04 36.3);
-  --control-border: rgba(255, 255, 255, 0.4);
-  --border-subtle: rgba(255, 255, 255, 0.12);
-  --hairline: rgba(255, 255, 255, 0.12);
-  --outline-img: oklch(1 0 0 / 0.1);
-  --focus: #e8704a;
-  --disabled-bg: rgba(255, 255, 255, 0.12);
-  --disabled-fg: rgba(255, 255, 255, 0.55);
-  --icon-btn-bg: rgba(255, 255, 255, 0.9);
-  --icon-btn-bg-hover: #ffffff;
-  --icon-btn-fg: #16130f;
+  --color-brand-soft: oklch(0.259 0.04 36.3);
+
+  --color-border: rgba(255, 255, 255, 0.4);
+  --color-border-subtle: rgba(255, 255, 255, 0.12);
+  --color-outline-image: oklch(1 0 0 / 0.1);
+
+  --color-focus: var(--color-focus-on-dark);
+  --color-disabled: rgba(255, 255, 255, 0.12);
+  --color-on-disabled: rgba(255, 255, 255, 0.55);
+
+  --color-icon-button: rgba(255, 255, 255, 0.9);
+  --color-icon-button-hover: #ffffff;
+  --color-on-icon-button: #16130f;
 
   /* Mission words, lifted to about 6:1 on ink, hue unchanged. */
-  --fancy-pixel: oklch(0.663 0.141 252.8);
-  --fancy-jesus: oklch(0.682 0.18 36.3);
-  --fancy-love: oklch(0.681 0.144 1.4);
+  --color-word-bible: oklch(0.663 0.141 252.8);
+  --color-word-jesus: oklch(0.682 0.18 36.3);
+  --color-word-love: oklch(0.681 0.144 1.4);
 
+  --panel-shadow: 0 1px 2px rgb(0 0 0 / 0.24), 0 4px 12px -4px rgb(0 0 0 / 0.32);
   /* Multiply turns photos black on a dark band; dim them instead so the
      white title still reads. */
   --program-img-blend: normal;
